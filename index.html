@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menús Majestic Colonial</title>
+    <style>
+        :root {
+            --primary: #005f73;
+            --secondary: #0a9396;
+            --accent: #ee9b00;
+            --light: #f1faee;
+            --dark: #1d3557;
+            --text: #333;
+            --bg: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            padding: 1rem;
+            margin-top: -20px;
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 10px 5px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--dark);
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Restaurant Card */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .rest-name {
+            font-size: 1.5rem;
+            color: var(--dark);
+            font-weight: 800;
+            width: 100%;
+        }
+
+        .cuisine-type {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+            width: 100%;
+        }
+
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .tag-res { background: #ffddd2; color: #d00000; } /* Reserva */
+        .tag-no-res { background: #d8f3dc; color: #1b4332; } /* No Reserva */
+        .tag-time { background: #e0fbfc; color: #293241; }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .info-item strong {
+            color: var(--primary);
+        }
+
+        /* Menu Accordion */
+        details {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        summary {
+            background-color: var(--light);
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--dark);
+            list-style: none; /* Hide default triangle */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        .menu-content {
+            padding: 15px;
+        }
+
+        .menu-section-title {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-list li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            padding-left: 10px;
+            border-left: 3px solid #eee;
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .tips-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .diet-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            background: #606c38;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Majestic Colonial</h1>
+    <p>Guía de Restaurantes | Punta Cana</p>
+    <p style="font-size: 0.8rem; margin-top:5px;">Grupo Familiar (11 pax)</p>
+</header>
+
+<nav class="nav-grid">
+    <a href="#matsuri" class="nav-btn">🍣 Matsuri</a>
+    <a href="#taino" class="nav-btn">🌮 Taino</a>
+    <a href="#rodeo" class="nav-btn">🥩 Rodeo</a>
+    <a href="#tres-carabelas" class="nav-btn">🐟 3 Carabelas</a>
+    <a href="#supreme" class="nav-btn">🍽️ Supreme</a>
+    <a href="#hispaniola" class="nav-btn">🏖️ Hispaniola</a>
+</nav>
+
+<div class="container">
+
+    <div id="matsuri" class="card">
+        <div class="card-header">
+            <span class="cuisine-type">Oriental / Japonesa</span>
+            <div class="rest-name">Matsuri</div>
+            <div class="tags">
+                <span class="tag tag-res">Reserva: Sí (Teppanyaki)</span>
+                <span class="tag tag-no-res">Reserva: No (Sushi)</span>
+                <span class="tag tag-time">06:00 pm – 10:30 pm</span>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item"><strong>📍 Ubicación:</strong> Por confirmar</div>
+            <div class="info-item"><strong>👗 Vestimenta:</strong> Casual Elegant</div>
+        </div>
+        
+        <details>
+            <summary>Ver Menú Completo</summary>
+            <div class="menu-content">
+                <div class="menu-section-title">Entradas</div>
+                <ul class="menu-list">
+                    <li>Sopa Miso</li>
+                    <li>Rollitos Primavera</li>
+                    <li>Arroz frito con vegetales</li>
+                </ul>
+
+                <div class="menu-section-title">Platos Principales</div>
+                <ul class="menu-list">
+                    <li>Pechuga de pollo teriyaki con fideos</li>
+                    <li>Filete de salmón a la naranja con vegetales</li>
+                    <li>Solomillo de ternera con shiitake</li>
+                </ul>
+
+                <div class="menu-section-title">Vegetariano / Gluten Free</div>
+                <ul class="menu-list">
+                    <li>Poke bowl (atún, salmón, veg)</li>
+                    <li>Sushi y nigiris variados</li>
+                    <li>Fideos de arroz con vegetales</li>
+                </ul>
+
+                <div class="menu-section-title">Postres</div>
+                <ul class="menu-list">
+                    <li>Arroz con leche de coco con mango</li>
+                    <li>Ki No Kan (banana, salsa agridulce, Nutella)</li>
+                    <li>Trilogía de helado frito</li>
+                </ul>
+            </div>
+        </details>
+
+        <div class="tips-box">
+            <span class="tips-title">💡 Para el grupo:</span>
+            Opción versátil (carne, pollo, pescado). Ideal para una noche tranquila. <strong>Importante:</strong> Reservar Teppanyaki con tiempo (máx 12 pax).
+        </div>
+    </div>
+
+    <div id="taino" class="card">
+        <div class="card-header">
+            <span class="cuisine-type">Mexicana / Tex-Mex</span>
+            <div class="rest-name">Taino</div>
+            <div class="tags">
+                <span class="tag tag-no-res">Reserva: No</span>
+                <span class="tag tag-time">06:00 pm – 12:00 am</span>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item"><strong>📍 Ubicación:</strong> Por confirmar</div>
+            <div class="info-item"><strong>👗 Vestimenta:</strong> Casual Elegant</div>
+        </div>
+        
+        <details>
+            <summary>Ver Menú Completo</summary>
+            <div class="menu-content">
+                <div class="menu-section-title">Entradas & Sopas</div>
+                <ul class="menu-list">
+                    <li>Viva México (frijoles y dips)</li>
+                    <li>Nachos vegetarianos (con quinoa)</li>
+                    <li>Caldo tlalpeño / Crema de elote</li>
+                    <li>Cóctel de camarones / Tostada de mar (pulpo)</li>
+                </ul>
+
+                <div class="menu-section-title">Tacos & Fuertes</div>
+                <ul class="menu-list">
+                    <li>Tacos: Res, Pescado, Pescadillas</li>
+                    <li>Burritos: Pastor, Pollo frito, Vegetariano</li>
+                    <li>Enchiladas rojas con pollo</li>
+                    <li>Fajitas (Pollo/Res)</li>
+                    <li>Pescado zarandeado / Camarones al pastor</li>
+                </ul>
+
+                <div class="menu-section-title">Menú Infantil 👶</div>
+                <ul class="menu-list">
+                    <li>Mini hamburguesa / Pizza pepperoni</li>
+                    <li>Dedos de pollo / Pechuga asada</li>
+                    <li>Pasta Alfredo o boloñesa</li>
+                </ul>
+                
+                <div class="menu-section-title">Salsas</div>
+                <ul class="menu-list">
+                    <li>Habanero frito, Molcajeteada, 5 chiles, X’nipek</li>
+                </ul>
+            </div>
+        </details>
+
+        <div class="tips-box">
+            <span class="tips-title">💡 Para el grupo:</span>
+            Perfecto para grupos grandes por ser platos para compartir. Avisar nivel de picante. Excelente opción para los niños.
+        </div>
+    </div>
+
+    <div id="rodeo" class="card">
+        <div class="card-header">
+            <span class="cuisine-type">Steakhouse / Parrilla</span>
+            <div class="rest-name">Rodeo Grill</div>
+            <div class="tags">
+                <span class="tag tag-no-res">Reserva: No</span>
+                <span class="tag tag-time">06:00 pm – 10:30 pm</span>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item"><strong>📍 Ubicación:</strong> Rest. La Hispaniola (Aire Libre)</div>
+            <div class="info-item"><strong>👗 Vestimenta:</strong> Casual Elegant</div>
+        </div>
+        
+        <details>
+            <summary>Ver Menú Completo</summary>
+            <div class="menu-content">
+                <div class="menu-section-title">Entradas</div>
+                <ul class="menu-list">
+                    <li>Ensalada César / Carpaccio de res</li>
+                    <li>Ceviche chillo / Alitas búffalo</li>
+                    <li>Empanada argentina / Calamares fritos</li>
+                </ul>
+
+                <div class="menu-section-title">Parrilla (Cortes)</div>
+                <ul class="menu-list">
+                    <li>Solomillo de res / New York / Ribeye</li>
+                    <li>Picaña con hierbas</li>
+                    <li>Costillas BBQ / Milanesa pollo</li>
+                    <li>Surf & Turf (Solomillo con camarones)</li>
+                </ul>
+
+                <div class="menu-section-title">Vegetariano / Guarniciones</div>
+                <ul class="menu-list">
+                    <li>Tartar tropical / Tacos vegetales / Brocheta vegana</li>
+                    <li>Papas (asada/fritas), Maíz, Arroz pilaf</li>
+                </ul>
+
+                 <div class="menu-section-title">Postres</div>
+                <ul class="menu-list">
+                    <li>Cheesecake, Pastel chocolate, Brownie, Pastel banana</li>
+                </ul>
+            </div>
+        </details>
+
+        <div class="tips-box">
+            <span class="tips-title">💡 Para el grupo:</span>
+            Ideal para los amantes de la carne. Al estar dentro del buffet, es flexible con los tiempos.
+        </div>
+    </div>
+
+    <div id="tres-carabelas" class="card">
+        <div class="card-header">
+            <span class="cuisine-type">Pescados y Mariscos</span>
+            <div class="rest-name">Tres Carabelas</div>
+            <div class="tags">
+                <span class="tag tag-res">Reserva: Por confirmar</span>
+                <span class="tag tag-time">06:00 pm – 10:30 pm</span>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item"><strong>📍 Ubicación:</strong> Rest. La Hispaniola (Aire Libre)</div>
+            <div class="info-item"><strong>👗 Vestimenta:</strong> Casual Elegant</div>
+        </div>
+        
+        <details>
+            <summary>Ver Menú Completo</summary>
+            <div class="menu-content">
+                <div class="menu-section-title">Starters</div>
+                <ul class="menu-list">
+                    <li>Smoked salmon salad / Seafood salad</li>
+                    <li>Tuna tataki / Spicy red snapper ceviche</li>
+                    <li>Fried squid / Sopa de mariscos</li>
+                </ul>
+
+                <div class="menu-section-title">Platos Principales</div>
+                <ul class="menu-list">
+                    <li>Mahi mahi (salsa coco) / Salmón (mostaza/naranja)</li>
+                    <li>Mero / Solomillo y camarones</li>
+                    <li>Langosta a la parrilla (mantequilla ajo)</li>
+                </ul>
+
+                <div class="menu-section-title">Vegetariano / GF</div>
+                <ul class="menu-list">
+                    <li>Tartar tropical (maracuyá)</li>
+                    <li>Tacos vegetales / Brochetas veganas</li>
+                </ul>
+            </div>
+        </details>
+
+        <div class="tips-box">
+            <span class="tips-title">💡 Para el grupo:</span>
+            Para noche de mariscos y platos ligeros. <strong>Tip:</strong> Confirmar disponibilidad de langosta ese mismo día.
+        </div>
+    </div>
+
+    <div id="supreme" class="card" style="border-top-color: var(--primary);">
+        <div class="card-header">
+            <span class="cuisine-type">Internacional / Buffet Principal</span>
+            <div class="rest-name">Supreme</div>
+            <div class="tags">
+                <span class="tag tag-no-res">Reserva: No</span>
+                <span class="tag tag-time">D / A / C</span>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item"><strong>🕒 Desayuno:</strong> 07:00 am – 10:00 am</div>
+            <div class="info-item"><strong>🕒 Almuerzo:</strong> 12:30 pm – 03:00 pm</div>
+            <div class="info-item"><strong>🕒 Cena:</strong> 06:30 pm – 10:00 pm</div>
+        </div>
+        
+        <div class="tips-box" style="background-color: #e0fbfc; border-left-color: #00b4d8;">
+            <span class="tips-title">👗 Vestimenta:</span>
+            <strong>Día:</strong> Casual (No ropa mojada, damas con pareo, caballeros camiseta).<br>
+            <strong>Cena:</strong> Casual Elegant.
+        </div>
+
+        <div class="tips-box">
+            <span class="tips-title">💡 Para el grupo:</span>
+            La mejor opción para desayunos y cuando el grupo tiene horarios diferentes. No requiere planificación.
+        </div>
+    </div>
+
+    <div id="hispaniola" class="card" style="border-top-color: var(--accent);">
+        <div class="card-header">
+            <span class="cuisine-type">Buffet Playa / Snack</span>
+            <div class="rest-name">La Hispaniola</div>
+            <div class="tags">
+                <span class="tag tag-no-res">Reserva: No</span>
+                <span class="tag tag-time">Vista al Mar</span>
+            </div>
+        </div>
+        <div class="info-grid">
+            <div class="info-item"><strong>🕒 Desayuno:</strong> 09:00 am – 11:30 am</div>
+            <div class="info-item"><strong>🕒 Almuerzo:</strong> 12:30 pm – 03:30 pm</div>
+            <div class="info-item"><strong>🕒 Snack:</strong> 03:30 pm – 05:30 pm</div>
+        </div>
+        
+        <div class="tips-box">
+            <span class="tips-title">💡 Para el grupo:</span>
+            Punto de encuentro ideal durante el día de playa. Almuerzos y snacks relajados sin alejarse del mar.
+        </div>
+    </div>
+
+    <footer>
+        <p>Majestic Colonial Punta Cana - Guía Familiar</p>
+        <p>&copy; 2024 - Viaje Familiar</p>
+    </footer>
+
+</div>
+
+<a href="#" class="back-to-top">↑</a>
+
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
